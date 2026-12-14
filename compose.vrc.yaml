@@ -6,9 +6,11 @@
 
 services:
   lunartube-vrc:
-    build:
-      context: .
-    image: lunartube-vrc:latest
+    # Default: pull the CI-built image from GHCR (published as :latest on every push to vrc/master).
+    image: ghcr.io/lunarstarfurry/lunartube-vrc:latest
+    # To build locally from this checkout instead, comment out `image:` and uncomment:
+    # build:
+    #   context: .
     container_name: lunartube-vrc
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
