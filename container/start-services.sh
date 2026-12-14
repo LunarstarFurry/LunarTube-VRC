@@ -16,6 +16,13 @@ esac
 
 pids=()
 
+if [ "${YTP_CADDY_ENABLED:-false}" = "true" ]; then
+  echo "Starting embedded Caddy edge proxy..."
+  XDG_DATA_HOME=/config/caddy /usr/bin/caddy run \
+    --config "${YTP_CADDY_FILE:-/etc/caddy/Caddyfile}" &
+  pids+=("$!")
+fi
+
 stop_services() {
   trap - TERM INT
   kill -TERM "${pids[@]}" 2>/dev/null || true

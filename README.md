@@ -1,3 +1,10 @@
+> **[!IMPORTANT]
+> This is **LunarTube-VRC**, a fork of [YTPTube](https://github.com/ArabCoders/ytptube) by Lunar.
+> Its sole purpose: automatically download YouTube videos and serve them as **direct links for
+> VRChat in-world video players** — with an embedded Caddy HTTPS edge and configurable link
+> expiry, all in one self-contained container.
+> See **[docs/VRC.md](docs/VRC.md)** for the fork-specific setup guide.
+
 # YTPTube
 
 ![Kodama, the YTPTube mascot. Find it. Keep it.](docs/brand/banner.png)

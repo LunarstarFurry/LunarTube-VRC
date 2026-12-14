@@ -223,6 +223,15 @@ class Config(metaclass=Singleton):
     download_path: str = "."
     """The path to the download directory."""
 
+    vrc_path: str = "{download_path}/vrc"
+    """VRChat library directory. Videos placed here are served as direct links under /vrc/."""
+
+    vrc_public_url: str = ""
+    """Public base URL (e.g. https://vrc.example.com) used to build shareable VRC direct links. If empty, falls back to http://localhost:<port>."""
+
+    vrc_retention_days: int = 0
+    """Number of days a video stays available as a VRC direct link. 0 keeps videos forever."""
+
     download_info_expires: int = 10800
     """How long (in seconds) the download info is valid before it needs to be re-extracted."""
 
@@ -512,6 +521,7 @@ class Config(metaclass=Singleton):
         "monitor_interval",
         "monitor_retention_hours",
         "auth_session_days",
+        "vrc_retention_days",
     )
     "The variables that are integers."
 

@@ -1,0 +1,40 @@
+# LunarTube-VRC: all-in-one container (YTPTube + embedded Caddy HTTPS edge).
+#
+# Two ways to run it:
+#   1. Real domain + public ports  -> automatic Let's Encrypt (best for Quest/Android)
+#   2. Cloudflare Tunnel / Tailscale Funnel -> set YTP_VRC_SITE=:8443 (plain HTTP inside)
+
+services:
+  lunartube-vrc:
+    build:
+      context: .
+    image: lunartube-vrc:latest
+    container_name: lunartube-vrc
+    restart: unless-stopped
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: "${TZ:-UTC}"
+      YTP_TEMP_PATH: /downloads/tmp
+      YTP_DOWNLOAD_PATH: /downloads/files
+      # --- VRC feature ---
+      # Library folder served as direct links under /vrc/ (default: <download_path>/vrc).
+      YTP_VRC_PATH: /downloads/files/vrc
+      # Public base URL used when generating links, e.g. https://vrc.example.com
+      YTP_VRC_PUBLIC_URL: ${YTP_VRC_PUBLIC_URL:-}
+      # Days a link stays valid before the file is deleted. 0 = forever.
+      YTP_VRC_RETENTION_DAYS: ${YTP_VRC_RETENTION_DAYS:-90}
+      # --- embedded Caddy ---
+      YTP_CADDY_ENABLED: "true"
+      # Real domain for automatic HTTPS, or ":8443" for plain HTTP behind a tunnel.
+      YTP_VRC_SITE: ${YTP_VRC_SITE:-:8443}
+      YTP_ACME_EMAIL: ${YTP_ACME_EMAIL:-}
+    ports:
+      - "8081:8081" # app UI/API
+      - "8443:8443" # VRC direct links
+      # When using a real domain with automatic Let's Encrypt, also publish:
+      # - "80:80"
+      # - "443:443"
+      # (and set YTP_VRC_SITE=videos.example.com)
+    volumes:
+      - ./config:/config:rw
+      - ./downloads:/downloads:rw

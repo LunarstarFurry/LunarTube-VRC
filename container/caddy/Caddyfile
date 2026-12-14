@@ -1,0 +1,27 @@
+{
+	# LunarTube-VRC embedded edge proxy settings.
+	admin off
+	email {$YTP_ACME_EMAIL:}
+}
+
+# Site address:
+#   - Set YTP_VRC_SITE to a real domain (e.g. videos.example.com) for automatic
+#     Let's Encrypt HTTPS. VRChat on Android/Quest refuses non-HTTPS hosts.
+#   - Leave it unset (defaults to :8443) for plain HTTP, e.g. behind a
+#     Cloudflare Tunnel or Tailscale Funnel that terminates TLS for you.
+{$YTP_VRC_SITE::8443} {
+	encode zstd gzip
+
+	# Direct VRC video links; the app handles Range requests for seeking.
+	@video path /vrc/*
+	header @video Cache-Control "public, max-age=604800"
+	header @video Access-Control-Allow-Origin "*"
+
+	reverse_proxy 127.0.0.1:8081 {
+		flush_interval -1
+	}
+
+	log {
+		output stderr
+	}
+}
