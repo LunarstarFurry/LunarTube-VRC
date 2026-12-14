@@ -14,6 +14,10 @@ on:
 env:
   IMAGE_NAME: ghcr.io/lunarstarfurry/lunartube-vrc
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-push:
     name: Build & Push (linux/amd64)
